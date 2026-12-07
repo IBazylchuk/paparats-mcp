@@ -1126,7 +1126,7 @@ __metadata:
     "@types/node": "npm:^26.6.6"
     glob: "npm:^14.0.6"
     ignore: "npm:^7.0.16"
-    minimatch: "npm:^11.0.9"
+    minimatch: "npm:^11.0.10"
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.1.1"
   languageName: unknown
