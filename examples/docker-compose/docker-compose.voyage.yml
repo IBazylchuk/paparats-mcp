@@ -98,6 +98,7 @@ services:
   paparats-indexer:
     image: ibaz/paparats-indexer:latest
     container_name: paparats-indexer
+    init: true
     environment:
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       GIT_TOKENS: ${GIT_TOKENS:-}

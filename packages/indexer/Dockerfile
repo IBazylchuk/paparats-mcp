@@ -45,10 +45,18 @@ FROM node:${NODE_VERSION}-alpine
 
 WORKDIR /app
 
-# Create non-root user and install git (required for cloning repos)
+# Create non-root user and install git (required for cloning repos) and tini.
+# Git detaches auto-maintenance after a fetch; the detached process outlives its
+# parent and goes to PID 1. Node never reaps such orphans, so as PID 1 it kept
+# them as zombies until the container's task limit refused every fork.
+# Maintenance stays in the foreground (git waits for it, Node reaps git), and
+# tini reaps whatever is orphaned anyway. -s: also when Docker's own init
+# (`init: true`) is PID 1 and tini is not.
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S nodejs -u 1001 -h /home/nodejs && \
-    apk add --no-cache git
+    apk add --no-cache git tini && \
+    git config --system gc.autoDetach false && \
+    git config --system maintenance.autoDetach false
 
 # Create data directories
 RUN mkdir -p /data/repos && chown -R nodejs:nodejs /data
@@ -79,4 +87,5 @@ LABEL org.opencontainers.image.title="paparats-indexer"
 LABEL org.opencontainers.image.description="Automated repo indexer for Paparats MCP — clones repos and indexes them on a schedule"
 LABEL org.opencontainers.image.source="https://github.com/IBazylchuk/paparats-mcp"
 
+ENTRYPOINT ["/sbin/tini", "-s", "--"]
 CMD ["node", "packages/indexer/dist/index.js"]

@@ -49,6 +49,7 @@ export interface UnifiedComposeConfig {
 interface ComposeService {
   image: string;
   container_name: string;
+  init?: boolean;
   ports?: string[];
   environment?: Record<string, string>;
   extra_hosts?: string[];
@@ -292,6 +293,9 @@ function indexerService(
   return {
     image: 'ibaz/paparats-indexer:latest',
     container_name: 'paparats-indexer',
+    // Reaps the git processes that outlive their parent (auto-maintenance a
+    // fetch detaches). The image runs tini too; this covers an older image.
+    init: true,
     environment: env,
     ports: [`\${INDEXER_PORT:-${port}}:9877`],
     volumes,

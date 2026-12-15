@@ -192,6 +192,11 @@ describe('generateCompose', () => {
     expect(env['INDEX_DOCS']).toBe('${INDEX_DOCS:-false}');
   });
 
+  it('runs the indexer under an init process that reaps orphaned git processes', () => {
+    const out = generateCompose({ embedMode: 'native', paparatsHome: HOME });
+    expect(parseCompose(out).services['paparats-indexer']!['init']).toBe(true);
+  });
+
   it('sends the prose layer to the cloud provider when there is no embed server', () => {
     for (const [provider, model] of [
       ['voyage', 'voyage-4'],
