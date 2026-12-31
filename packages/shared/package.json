@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "glob": "^14.0.6",
+    "glob": "^15.0.14",
     "minimatch": "^11.0.9",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"
